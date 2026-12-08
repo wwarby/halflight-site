@@ -3,77 +3,28 @@ layout: base
 ---
 {%- include i18n.html -%}
 {%- assign face = site.data.faces | where: "id", page.face | first -%}
-{%- assign p = 'face.' | append: face.id | append: '.' -%}
-{%- assign sk = 'style.' | append: face.style -%}
-{%- capture style_name %}{% include t.html k=sk %}{% endcapture -%}
-{%- capture eyebrow %}{% include t.html k="face.eyebrow" %}{% endcapture -%}
-{%- assign k_tag = p | append: 'tagline' -%}{%- assign k_intro = p | append: 'intro' -%}{%- assign k_for = p | append: 'for' -%}
 <main id="main" class="face-page">
-  <section class="face-hero">
-    <div class="wrap face-grid">
-      <div class="face-text">
-        <a class="back" href="{{ base }}/#collection">← {% include t.html k="face.backHome" %}</a>
-        <p class="eyebrow">{{ eyebrow | replace: ph_style, style_name | replace: ph_price, price }}</p>
-        <h1>{{ face.name }}</h1>
-        <p class="tagline">{% include t.html k=k_tag %}</p>
-        <p class="lead">{% include t.html k=k_intro %}</p>
-        <p class="actions">
-          {%- if face.store != '' and face.store %}
-          <a class="button primary" href="{{ face.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
-          {%- else %}
-          <span class="soon">{% include t.html k="face.soon" %}</span>
-          {%- endif %}
-          {%- if face.lite != '' and face.lite %}
-          <a class="button" href="{{ face.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
-          {%- endif %}
-        </p>
-      </div>
-      <div class="face-art">
-        {% include watch.html face=face level="simple" caption=true %}
-        {% include watch.html face=face level="detailed" caption=true %}
-      </div>
-    </div>
-  </section>
-
-  <section class="section face-details">
-    <div class="wrap">
-      <div class="lists">
-        {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
-        {%- for g in groups %}
-        {%- assign parts = g | split: ":" -%}{%- assign heading = parts[1] -%}
-        <div class="list">
-          <h2>{% include t.html k=heading %}</h2>
-          <ul>
-            {%- for i in (1..4) %}
-            {%- assign k = p | append: parts[0] | append: i -%}
-            {%- if t[k] or en[k] %}
-            <li>{% include t.html k=k %}</li>
-            {%- endif %}
-            {%- endfor %}
-          </ul>
-        </div>
-        {%- endfor %}
-      </div>
-      <p class="made-for"><span>{% include t.html k="face.madeFor" %}</span> {% include t.html k=k_for %}</p>
-      <dl class="facts">
-        <div><dt>{% include t.html k="face.price" %}</dt><dd>{{ price }}{% if face.lite != '' and face.lite %} · Lite: {% include t.html k="face.free" %}{% endif %}</dd></div>
-        <div><dt>{% include t.html k="face.watches" %}</dt><dd>{% include t.html k="face.watchesValue" %}</dd></div>
-        <div><dt>{% include t.html k="face.languages" %}</dt><dd>{% include t.html k="face.languagesValue" %}</dd></div>
-      </dl>
-      <p class="battery-note">{% capture b %}{% include t.html k="face.battery" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</p>
-    </div>
-  </section>
+  <div class="wrap">
+    <a class="back" href="{{ base }}/#collection">← {% include t.html k="face.backHome" %}</a>
+    {% include board.html face=face full=true %}
+    <dl class="facts">
+      <div><dt>{% include t.html k="face.price" %}</dt><dd>{{ price }}{% if face.has_lite %} · Lite: {% include t.html k="face.free" %}{% endif %}</dd></div>
+      <div><dt>{% include t.html k="face.watches" %}</dt><dd>{% include t.html k="face.watchesValue" %}</dd></div>
+      <div><dt>{% include t.html k="face.languages" %}</dt><dd>{% include t.html k="face.languagesValue" %}</dd></div>
+    </dl>
+    <p class="battery-note">{% capture b %}{% include t.html k="face.battery" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</p>
+  </div>
 
   {%- assign others = live | where_exp: "f", "f.id != face.id" -%}
   {%- if others.size > 0 %}
   <section class="section more">
     <div class="wrap">
       <h2>{% include t.html k="face.more" %}</h2>
-      <ul class="grid">
-        {%- for f in others limit: 6 %}
-        {% include face-card.html face=f %}
+      <div class="boards">
+        {%- for f in others limit: 4 %}
+        {% include board.html face=f %}
         {%- endfor %}
-      </ul>
+      </div>
     </div>
   </section>
   {%- endif %}

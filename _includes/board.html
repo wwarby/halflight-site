@@ -1,0 +1,65 @@
+{%- comment -%}
+  A face as a gallery board, in the style of the concept lineup: number and style, price and Lite chips, the name,
+  the tagline in gold italic, the story, both views side by side in their cases, and who it's made for.
+    {% include board.html face=f %}            compact, on the home page (the name links to the face's page)
+    {% include board.html face=f full=true %}   the face page: adds what each view shows and the settings
+{%- endcomment -%}
+{%- assign f = include.face -%}
+{%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
+{%- assign p = 'face.' | append: f.id | append: '.' -%}
+{%- assign sk = 'style.' | append: f.style -%}
+{%- assign k_tag = p | append: 'tagline' -%}{%- assign k_intro = p | append: 'intro' -%}{%- assign k_for = p | append: 'for' -%}
+<article class="board{% if include.full %} board--full{% endif %}" data-style="{{ f.style }}" style="--face: {{ f.accent }}">
+  <div class="board-top">
+    <span class="eyebrow">{% if num < 10 %}0{% endif %}{{ num }} · {% include t.html k=sk %}</span>
+    <span class="chip">{{ price }}</span>
+    {%- if f.has_lite or f.lite != '' and f.lite %}
+    <span class="chip chip--lite">+ Lite · {% include t.html k="face.free" %}</span>
+    {%- endif %}
+  </div>
+  <div class="board-head">
+    {%- if include.full %}
+    <h1 class="board-name">{{ f.name }}</h1>
+    {%- else %}
+    <h3 class="board-name"><a href="{{ base }}/{{ f.id }}/">{{ f.name }}</a></h3>
+    {%- endif %}
+    <p class="board-tagline">{% include t.html k=k_tag %}</p>
+    <p class="board-intro">{% include t.html k=k_intro %}</p>
+    {%- if include.full %}
+    <div class="buy">
+      {%- if f.store != '' and f.store %}
+      <a class="button primary" href="{{ f.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
+      {%- else %}
+      <span class="soon">{% include t.html k="face.soon" %}</span>
+      {%- endif %}
+      {%- if f.lite != '' and f.lite %}
+      <a class="button" href="{{ f.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+  <div class="board-watches">
+    {% include watch.html face=f level="simple" caption=true %}
+    {% include watch.html face=f level="detailed" caption=true %}
+  </div>
+  {%- if include.full %}
+  <div class="board-lists">
+    {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
+    {%- for g in groups %}
+    {%- assign parts = g | split: ":" -%}{%- assign heading = parts[1] -%}
+    <div class="list">
+      <h2 class="eyebrow">{% include t.html k=heading %}</h2>
+      <ul>
+        {%- for i in (1..4) %}
+        {%- assign k = p | append: parts[0] | append: i -%}
+        {%- if t[k] or en[k] %}
+        <li>{% include t.html k=k %}</li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <p class="board-for"><span>{% include t.html k="face.madeFor" %}:</span> {% include t.html k=k_for %}</p>
+</article>

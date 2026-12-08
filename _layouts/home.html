@@ -17,15 +17,17 @@ layout: base
           {%- endif %}
         </p>
       </div>
-      <div class="hero-art{% if live.size == 0 %} hero-art--mark{% endif %}">
-        {%- if live.size > 0 %}
-        {%- for f in live limit: 3 %}
-        <a class="hero-watch hero-watch--{{ forloop.index }}" href="{{ base }}/{{ f.id }}/" tabindex="-1" aria-hidden="true">{% include watch.html face=f level="simple" %}</a>
+      {%- if live.size > 0 %}
+      <ol class="index" aria-label="{% include ta.html k='home.collectionTitle' %}">
+        {%- for f in live %}
+        {%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
+        {%- assign sk = 'style.' | append: f.style %}
+        <li><a href="{{ base }}/{{ f.id }}/"><span class="index-num">{% if num < 10 %}0{% endif %}{{ num }}</span><span class="index-name">{{ f.name }}</span><span class="index-style">{% include t.html k=sk %}{% if f.has_lite %} · Lite{% endif %}</span></a></li>
         {%- endfor %}
-        {%- else %}
-        <div class="halflight-orb" aria-hidden="true"></div>
-        {%- endif %}
-      </div>
+      </ol>
+      {%- else %}
+      <div class="hero-art hero-art--mark"><div class="halflight-orb" aria-hidden="true"></div></div>
+      {%- endif %}
     </div>
   </section>
 
@@ -36,18 +38,18 @@ layout: base
       <p class="section-lead">{% capture s %}{% include t.html k="home.collectionLead" %}{% endcapture %}{{ s | replace: ph_price, price }}</p>
       {%- assign styles = live | map: "style" | uniq -%}
       {%- if live.size >= 6 and styles.size > 1 %}
-      <div class="filters" role="group" aria-label="{% include ta.html k='home.collectionTitle' %}">
+      <div class="filters" data-target=".boards .board" role="group" aria-label="{% include ta.html k='home.collectionTitle' %}">
         <button type="button" data-filter="" aria-pressed="true">{% include t.html k="home.filterAll" %}</button>
         {%- for s in styles %}{% assign sk = 'style.' | append: s %}
         <button type="button" data-filter="{{ s }}" aria-pressed="false">{% include t.html k=sk %}</button>
         {%- endfor %}
       </div>
       {%- endif %}
-      <ul class="grid">
+      <div class="boards">
         {%- for f in live %}
-        {% include face-card.html face=f %}
+        {% include board.html face=f %}
         {%- endfor %}
-      </ul>
+      </div>
       {%- else %}
       <p class="section-lead empty">{% include t.html k="home.empty" %}</p>
       {%- endif %}

@@ -36,7 +36,7 @@ if (menuButton) {
 // Collection filter (shown once there are enough faces): one style at a time, or all
 const filters = document.querySelector(".filters");
 if (filters) {
-  const cards = [...document.querySelectorAll(".collection .card")];
+  const cards = [...document.querySelectorAll(".collection .board")];
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");
     if (!button) return;

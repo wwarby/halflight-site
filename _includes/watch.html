@@ -9,6 +9,6 @@
 <figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}" role="img" aria-label="{{ alt | replace: ph_name, include.face.name | replace: ph_level, level_name | escape }}">
   <div class="watch-case"><div class="watch-screen">{% include {{ art }} %}</div></div>
   {%- if include.caption %}
-  <figcaption>{{ level_name }}</figcaption>
+  <figcaption{% if include.level == "detailed" %} class="gold"{% endif %}>{{ level_name }}</figcaption>
   {%- endif %}
 </figure>

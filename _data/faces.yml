@@ -9,6 +9,7 @@
 # listed      true to show a face on the site before it is on the store (William, Dec 2026: show every built face).
 #             Its page says "coming soon" in place of the store button until released and store are set
 # store       The face's Connect IQ Store listing (https://apps.garmin.com/apps/<uuid>)
+# has_lite    true if the face has a free Lite edition (shows a "+ Lite" chip even before its listing is live)
 # lite        The free Lite listing, if the face has one (released with the face or later; empty hides the link)
 # style       minimal | medium | classic | niche: groups the home page's filter and the face's eyebrow line
 # accent      The colour the face page is tinted with, taken from the face's own palette
@@ -20,6 +21,7 @@
   released_on: null
   store: ''
   lite: ''
+  has_lite: true
   style: minimal
   accent: '#F2B9A4'
 - id: meridian
@@ -29,6 +31,7 @@
   released_on: null
   store: ''
   lite: ''
+  has_lite: true
   style: medium
   accent: '#4FD1C5'
 - id: tidewater
@@ -47,5 +50,6 @@
   released_on: null
   store: ''
   lite: ''
+  has_lite: true
   style: classic
   accent: '#E7DFCC'
