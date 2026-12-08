@@ -4,9 +4,10 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- assign langs = site.data.languages | where: "enabled", true -%}
-{%- comment -%} Every page search engines should list, in every language: home, help and each released face only. {%- endcomment -%}
+{%- comment -%} Every page search engines should list, in every language: home, help and each released or listed face only. {%- endcomment -%}
 {%- assign suffixes = "" | split: "" | push: "" | push: "help/" -%}
-{%- assign live = site.data.faces | where: "released", true -%}
+{%- assign released = site.data.faces | where: "released", true -%}{%- assign listed = site.data.faces | where: "listed", true | where: "released", false -%}
+  {%- assign live = released | concat: listed -%}
 {%- for f in live %}{% assign s = f.id | append: '/' %}{% assign suffixes = suffixes | push: s %}{% endfor -%}
 {%- for l in langs -%}{%- for s in suffixes %}
   <url>

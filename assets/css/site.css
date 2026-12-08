@@ -346,3 +346,4 @@ p { margin: 0 0 1em; }
 }
 :lang(ja) h1, :lang(ko) h1, :lang(zh-Hans) h1, :lang(zh-Hant) h1, :lang(th) h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.3; font-weight: 400; }
 :lang(ja) h2, :lang(ko) h2, :lang(zh-Hans) h2, :lang(zh-Hant) h2, :lang(th) h2 { line-height: 1.3; }
+.soon { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 22px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--face) 60%, #4a463f); color: var(--face); font: 500 15px/1.2 var(--sans); }

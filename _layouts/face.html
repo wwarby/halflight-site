@@ -20,6 +20,8 @@ layout: base
         <p class="actions">
           {%- if face.store != '' and face.store %}
           <a class="button primary" href="{{ face.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
+          {%- else %}
+          <span class="soon">{% include t.html k="face.soon" %}</span>
           {%- endif %}
           {%- if face.lite != '' and face.lite %}
           <a class="button" href="{{ face.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>

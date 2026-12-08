@@ -5,7 +5,7 @@
     lang    this language's row in _data/languages.yml
     base    URL prefix for this language: "" for English, "/de" for German
     langs   every language switched on
-    live    the released faces, newest first (unreleased faces never appear anywhere on the site, except in a
+    live    the released and listed faces, in release order (unreleased faces never appear anywhere on the site, except in a
             private preview built with _config.preview.yml)
     price   the price shown on the site, from _config.yml
 {%- endcomment -%}
@@ -17,7 +17,8 @@
 {%- if site.preview_unreleased -%}
   {%- assign live = site.data.faces -%}
 {%- else -%}
-  {%- assign live = site.data.faces | where: "released", true | sort: "released_on" | reverse -%}
+  {%- assign released = site.data.faces | where: "released", true -%}{%- assign listed = site.data.faces | where: "listed", true | where: "released", false -%}
+  {%- assign live = released | concat: listed -%}
 {%- endif -%}
 {%- assign price = site.price -%}
 {%- comment -%} The {placeholders} in the text, as variables: a literal brace can't go inside {{ }} {%- endcomment -%}

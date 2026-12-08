@@ -1,4 +1,4 @@
-# The collection. One entry per face, in release order. Only faces with released: true appear on the site: their
+# The collection. One entry per face, in release order. Only faces with released: true or listed: true appear on the site: their
 # pages are built, they show on the home page, in the sitemap and in search results. An unreleased face's pages are
 # written with published: false, so a normal build leaves them out entirely (see README: Releasing a face).
 #
@@ -6,9 +6,46 @@
 #             in the monorepo and art in _includes/art/<id>-simple.svg and <id>-detailed.svg
 # name        The face's name, the same in every language (a brand name, never translated)
 # released    true once the face is live on the Connect IQ Store, and store is its listing address
+# listed      true to show a face on the site before it is on the store (William, Dec 2026: show every built face).
+#             Its page says "coming soon" in place of the store button until released and store are set
 # store       The face's Connect IQ Store listing (https://apps.garmin.com/apps/<uuid>)
 # lite        The free Lite listing, if the face has one (released with the face or later; empty hides the link)
 # style       minimal | medium | classic | niche: groups the home page's filter and the face's eyebrow line
 # accent      The colour the face page is tinted with, taken from the face's own palette
 # released_on Date the face went live (newest first on the home page)
-[]
+- id: halcyon
+  name: Halcyon
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: minimal
+  accent: '#F2B9A4'
+- id: meridian
+  name: Meridian
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: medium
+  accent: '#4FD1C5'
+- id: tidewater
+  name: Tidewater
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: niche
+  accent: '#7FB3C3'
+- id: atelier
+  name: Atelier
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: classic
+  accent: '#E7DFCC'
