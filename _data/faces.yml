@@ -34,6 +34,24 @@
   has_lite: true
   style: medium
   accent: '#4FD1C5'
+- id: tessera
+  name: Tessera
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: medium
+  accent: '#F2765A'
+- id: monolith
+  name: Monolith
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: minimal
+  accent: '#E8B04B'
 - id: atelier
   name: Atelier
   released: false
