@@ -34,6 +34,16 @@
   has_lite: true
   style: medium
   accent: '#4FD1C5'
+- id: aurelia
+  name: Aurelia
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  has_lite: true
+  style: medium
+  accent: '#F4C26B'
 - id: tessera
   name: Tessera
   released: false
