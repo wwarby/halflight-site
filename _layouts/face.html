@@ -3,29 +3,31 @@ layout: base
 ---
 {%- include i18n.html -%}
 {%- assign face = site.data.faces | where: "id", page.face | first -%}
-<main id="main" class="face-page">
-  <div class="wrap">
-    <a class="back" href="{{ base }}/#collection">← {% include t.html k="face.backHome" %}</a>
+<main id="main" class="cv face-page">
+  <div class="cv-grid">
+    <div class="cv-row cv-row--back"><a class="back" href="{{ base }}/#collection">← {% include t.html k="face.backHome" %}</a></div>
     {% include board.html face=face full=true %}
-    <dl class="facts">
-      <div><dt>{% include t.html k="face.price" %}</dt><dd>{{ price }}{% if face.has_lite %} · Lite: {% include t.html k="face.free" %}{% endif %}</dd></div>
-      <div><dt>{% include t.html k="face.watches" %}</dt><dd>{% include t.html k="face.watchesValue" %}</dd></div>
-      <div><dt>{% include t.html k="face.languages" %}</dt><dd>{% include t.html k="face.languagesValue" %}</dd></div>
-    </dl>
-    <p class="battery-note">{% capture b %}{% include t.html k="face.battery" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</p>
-  </div>
-
-  {%- assign others = live | where_exp: "f", "f.id != face.id" -%}
-  {%- if others.size > 0 %}
-  <section class="section more">
-    <div class="wrap">
-      <h2>{% include t.html k="face.more" %}</h2>
-      <div class="boards">
-        {%- for f in others limit: 4 %}
-        {% include board.html face=f %}
-        {%- endfor %}
+    <aside class="cv-board cv-side">
+      <dl class="cv-facts">
+        <div><dt class="eb">{% include t.html k="face.price" %}</dt><dd>{{ price }}{% if face.has_lite %} · Lite: {% include t.html k="face.free" %}{% endif %}</dd></div>
+        <div><dt class="eb">{% include t.html k="face.watches" %}</dt><dd>{% include t.html k="face.watchesValue" %}</dd></div>
+        <div><dt class="eb">{% include t.html k="face.languages" %}</dt><dd>{% include t.html k="face.languagesValue" %}</dd></div>
+      </dl>
+      <p class="cv-intro">{% capture b %}{% include t.html k="face.battery" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</p>
+      {%- assign others = live | where_exp: "f", "f.id != face.id" -%}
+      {%- if others.size > 0 %}
+      <div class="cv-more">
+        <h2 class="eb">{% include t.html k="face.more" %}</h2>
+        <ol class="cv-index">
+          {%- for f in others %}
+          {%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
+          {%- assign sk = 'style.' | append: f.style %}{% assign kk = 'face.' | append: f.id | append: '.kind' %}
+          <li><a href="{{ base }}/{{ f.id }}/"><span class="n">{% if num < 10 %}0{% endif %}{{ num }}</span><span class="name">{{ f.name }}</span><span class="kind">{% include t.html k=sk %}{% if t[kk] or en[kk] %} · {% include t.html k=kk %}{% endif %}</span></a></li>
+          {%- endfor %}
+        </ol>
       </div>
-    </div>
-  </section>
-  {%- endif %}
+      {%- endif %}
+      <p class="cv-note"><a href="{{ base }}/help/">{% include t.html k="nav.help" %} →</a></p>
+    </aside>
+  </div>
 </main>

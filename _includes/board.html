@@ -1,65 +1,70 @@
 {%- comment -%}
-  A face as a gallery board, in the style of the concept lineup: number and style, price and Lite chips, the name,
-  the tagline in gold italic, the story, both views side by side in their cases, and who it's made for.
-    {% include board.html face=f %}            compact, on the home page (the name links to the face's page)
-    {% include board.html face=f full=true %}   the face page: adds what each view shows and the settings
+  A face as a board from the concept gallery canvas (project/L0x-*.dc.html, N-*.dc.html): the same markup, sizes and
+  colours. 800 x 1120 on desktop, fluid on phones (see "Canvas" in site.css).
+    {% include board.html face=f %}             on the home page: the whole board links to the face's page
+    {% include board.html face=f full=true %}   the face page: the name is the page's h1 and the store button shows
 {%- endcomment -%}
 {%- assign f = include.face -%}
 {%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
 {%- assign p = 'face.' | append: f.id | append: '.' -%}
 {%- assign sk = 'style.' | append: f.style -%}
-{%- assign k_tag = p | append: 'tagline' -%}{%- assign k_intro = p | append: 'intro' -%}{%- assign k_for = p | append: 'for' -%}
-<article class="board{% if include.full %} board--full{% endif %}" data-style="{{ f.style }}" style="--face: {{ f.accent }}">
-  <div class="board-top">
-    <span class="eyebrow">{% if num < 10 %}0{% endif %}{{ num }} · {% include t.html k=sk %}</span>
-    <span class="chip">{{ price }}</span>
+{%- assign k_kind = p | append: 'kind' -%}{%- assign k_tag = p | append: 'tagline' -%}{%- assign k_intro = p | append: 'intro' -%}{%- assign k_for = p | append: 'for' -%}
+<article class="cv-board{% if include.full %} cv-board--full{% endif %}" data-style="{{ f.style }}">
+  <div class="cv-top">
+    <span class="eb">{% if num < 10 %}0{% endif %}{{ num }} · {% include t.html k=sk %}{% if t[k_kind] or en[k_kind] %} · {% include t.html k=k_kind %}{% endif %}</span>
+    <span class="cv-chip">{{ price }}</span>
     {%- if f.has_lite or f.lite != '' and f.lite %}
-    <span class="chip chip--lite">+ Lite · {% include t.html k="face.free" %}</span>
+    <span class="cv-chip cv-chip--lite">+ {% include t.html k="face.freeLite" %}</span>
     {%- endif %}
   </div>
-  <div class="board-head">
+  <div class="cv-head">
     {%- if include.full %}
-    <h1 class="board-name">{{ f.name }}</h1>
+    <h1 class="cv-name">{{ f.name }}</h1>
     {%- else %}
-    <h3 class="board-name"><a href="{{ base }}/{{ f.id }}/">{{ f.name }}</a></h3>
+    <h3 class="cv-name"><a href="{{ base }}/{{ f.id }}/">{{ f.name }}</a></h3>
     {%- endif %}
-    <p class="board-tagline">{% include t.html k=k_tag %}</p>
-    <p class="board-intro">{% include t.html k=k_intro %}</p>
+    <p class="cv-tagline">{% include t.html k=k_tag %}</p>
+    <p class="cv-intro">{% include t.html k=k_intro %}</p>
     {%- if include.full %}
-    <div class="buy">
+    <div class="cv-buy">
       {%- if f.store != '' and f.store %}
-      <a class="button primary" href="{{ f.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
+      <a class="button primary small" href="{{ f.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
       {%- else %}
-      <span class="soon">{% include t.html k="face.soon" %}</span>
+      <span class="cv-chip cv-chip--soon">{% include t.html k="face.soon" %}</span>
       {%- endif %}
       {%- if f.lite != '' and f.lite %}
-      <a class="button" href="{{ f.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
+      <a class="button small" href="{{ f.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
       {%- endif %}
     </div>
     {%- endif %}
   </div>
-  <div class="board-watches">
-    {% include watch.html face=f level="simple" caption=true %}
-    {% include watch.html face=f level="detailed" caption=true %}
+  <div class="cv-watches">
+    {%- assign levels = "simple,detailed" | split: "," -%}
+    {%- for level in levels %}
+    {%- assign art = 'art/' | append: f.id | append: '-' | append: level | append: '.svg' -%}
+    {%- assign lk = 'home.' | append: level -%}
+    {%- capture level_name %}{% include t.html k=lk %}{% endcapture -%}
+    {%- capture alt %}{% include t.html k="face.artAlt" %}{% endcapture %}
+    <figure class="cv-watch" role="img" aria-label="{{ alt | replace: ph_name, f.name | replace: ph_level, level_name | escape }}">
+      <div class="case"><div class="scr">{% include {{ art }} %}</div></div>
+      <figcaption class="eb{% if level == 'detailed' %} gold{% endif %}">{{ level_name }}</figcaption>
+    </figure>
+    {%- endfor %}
   </div>
-  {%- if include.full %}
-  <div class="board-lists">
+  <div class="cv-lists">
     {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
     {%- for g in groups %}
     {%- assign parts = g | split: ":" -%}{%- assign heading = parts[1] -%}
-    <div class="list">
-      <h2 class="eyebrow">{% include t.html k=heading %}</h2>
-      <ul>
-        {%- for i in (1..4) %}
-        {%- assign k = p | append: parts[0] | append: i -%}
-        {%- if t[k] or en[k] %}
-        <li>{% include t.html k=k %}</li>
-        {%- endif %}
-        {%- endfor %}
-      </ul>
+    <div class="cv-list">
+      <div class="eb">{% include t.html k=heading %}</div>
+      {%- for i in (1..4) %}
+      {%- assign k = p | append: parts[0] | append: i -%}
+      {%- if t[k] or en[k] %}
+      <div class="tg"><span class="dot"></span><span>{% include t.html k=k %}</span></div>
+      {%- endif %}
+      {%- endfor %}
     </div>
     {%- endfor %}
   </div>
-  {%- endif %}
-  <p class="board-for"><span>{% include t.html k="face.madeFor" %}:</span> {% include t.html k=k_for %}</p>
+  <div class="cv-for">{% include t.html k="face.madeFor" %}: <span>{% include t.html k=k_for %}</span></div>
 </article>
