@@ -1,0 +1,33 @@
+# Halflight Watch Faces website: the collection's home page, a page per released face and a help page, in the
+# Connect IQ Store's languages. Jekyll builds one copy of each page per language in _data/languages.yml, with the
+# text from _data/i18n/<code>.yml and the faces from _data/faces.yml. See README.md.
+#
+# Local preview:            bundle install && bundle exec jekyll serve                  (released faces only)
+
+title: Halflight
+url: https://halflight.wwarby.com
+default_lang: en
+
+# Shown on every page; the store sets the real price in each country
+price: "$1.99"
+price_value: "1.99"
+price_currency: USD
+
+# William's Connect IQ Store developer page (every Halflight face). Empty hides the store buttons that aren't a face's own.
+store_developer: ""
+
+# Support address for the help page. Empty points people to the store's "Contact Developer" instead.
+contact_email: ""
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - scratch
+  - node_modules
+  - vendor
+
+defaults:
+  - scope: { path: "" }
+    values: { lang: en }

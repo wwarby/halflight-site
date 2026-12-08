@@ -1,0 +1,25 @@
+{%- comment -%}
+  Sets up the language for the page being built:
+    t       this language's text, from _data/i18n/<page.lang>.yml
+    en      the English text, used for any key the language doesn't have yet
+    lang    this language's row in _data/languages.yml
+    base    URL prefix for this language: "" for English, "/de" for German
+    langs   every language switched on
+    live    the released faces, newest first (unreleased faces never appear anywhere on the site, except in a
+            private preview built with _config.preview.yml)
+    price   the price shown on the site, from _config.yml
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en -%}
+{%- assign t = site.data.i18n[page.lang] | default: en -%}
+{%- assign lang = site.data.languages | where: "code", page.lang | first -%}
+{%- if lang.slug and lang.slug != '' -%}{%- assign base = '/' | append: lang.slug -%}{%- else -%}{%- assign base = '' -%}{%- endif -%}
+{%- assign langs = site.data.languages | where: "enabled", true -%}
+{%- if site.preview_unreleased -%}
+  {%- assign live = site.data.faces -%}
+{%- else -%}
+  {%- assign live = site.data.faces | where: "released", true | sort: "released_on" | reverse -%}
+{%- endif -%}
+{%- assign price = site.price -%}
+{%- comment -%} The {placeholders} in the text, as variables: a literal brace can't go inside {{ }} {%- endcomment -%}
+{%- assign ph_price = "{price}" -%}{%- assign ph_name = "{name}" -%}{%- assign ph_help = "{help}" -%}
+{%- assign ph_email = "{email}" -%}{%- assign ph_style = "{style}" -%}{%- assign ph_level = "{level}" -%}

@@ -1,0 +1,54 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+<main id="main" class="help-page">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <h1>{% include t.html k="help.title" %}</h1>
+      <p class="lead">{% include t.html k="help.lead" %}</p>
+    </header>
+
+    <section id="install">
+      <h2>{% include t.html k="help.installTitle" %}</h2>
+      <ol class="steps numbered">
+        <li>{% include t.html k="help.install1" %}</li>
+        <li>{% include t.html k="help.install2" %}</li>
+        <li>{% include t.html k="help.install3" %}</li>
+        <li>{% include t.html k="help.install4" %}</li>
+      </ol>
+    </section>
+
+    <section id="choose">
+      <h2>{% include t.html k="help.chooseTitle" %}</h2>
+      <p>{% include t.html k="help.choose" %}</p>
+    </section>
+
+    <section id="settings">
+      <h2>{% include t.html k="help.settingsTitle" %}</h2>
+      <ul class="steps">
+        <li>{% include t.html k="help.settingsWatch" %}</li>
+        <li>{% include t.html k="help.settingsPhone" %}</li>
+      </ul>
+    </section>
+
+    <section id="lite">
+      <h2>{% include t.html k="help.liteTitle" %}</h2>
+      <p>{% include t.html k="help.lite" %}</p>
+    </section>
+
+    <section id="battery">
+      <h2>{% include t.html k="help.batteryTitle" %}</h2>
+      <p>{% include t.html k="help.battery" %}</p>
+    </section>
+
+    <section id="contact">
+      <h2>{% include t.html k="help.contactTitle" %}</h2>
+      {%- if site.contact_email != "" and site.contact_email %}
+      <p>{% capture c %}{% include t.html k="help.contact" %}{% endcapture %}{{ c | replace: ph_email, site.contact_email }}</p>
+      {%- else %}
+      <p>{% include t.html k="help.contactStore" %}</p>
+      {%- endif %}
+    </section>
+  </div>
+</main>

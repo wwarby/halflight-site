@@ -1,0 +1,47 @@
+// Every page's small behaviours: the phone menu, the language menu and the collection filter. The site works
+// without this script; each piece only adds to what the HTML already does.
+
+// Language menu: go to this page in the chosen language, and remember the choice for good (lang-detect.html
+// reads it on the next visit)
+for (const menu of document.querySelectorAll("[data-lang-menu]")) {
+  menu.addEventListener("change", () => {
+    const option = menu.options[menu.selectedIndex];
+    try {
+      localStorage.setItem("lang", option.dataset.code);
+    } catch {
+      // Private mode: the choice lasts for this visit only
+    }
+    location.href = menu.value + location.search + location.hash;
+  });
+}
+
+// Phone menu: the header's menu button shows and hides the links
+const header = document.querySelector(".site-header");
+const menuButton = header?.querySelector(".menu-toggle");
+if (menuButton) {
+  const setOpen = (open) => {
+    header.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+  };
+  menuButton.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+  header.querySelector(".nav").addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+  matchMedia("(min-width: 761px)").addEventListener("change", () => setOpen(false));
+}
+
+// Collection filter (shown once there are enough faces): one style at a time, or all
+const filters = document.querySelector(".filters");
+if (filters) {
+  const cards = [...document.querySelectorAll(".collection .card")];
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button) return;
+    for (const b of filters.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === button));
+    const style = button.dataset.filter;
+    for (const card of cards) card.hidden = Boolean(style) && card.dataset.style !== style;
+  });
+}

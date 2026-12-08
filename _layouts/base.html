@@ -1,0 +1,127 @@
+---
+layout: null
+---
+{%- comment -%}
+  Every page: <head>, header and footer. Text comes from _data/i18n/<page.lang>.yml, languages from
+  _data/languages.yml, faces from _data/faces.yml. Each page is built once per language: English at /, the others
+  under /<slug>/ (stubs made by scripts/site.py), with page.key naming the page and page.path_suffix its path after
+  the language. Face pages also carry page.face (the face's id).
+{%- endcomment -%}
+{%- include i18n.html -%}
+{%- if page.face -%}
+  {%- assign face = site.data.faces | where: "id", page.face | first -%}
+  {%- assign tagline_key = 'face.' | append: face.id | append: '.tagline' -%}
+  {%- assign meta_key = 'face.' | append: face.id | append: '.meta' -%}
+  {%- capture tagline %}{% include t.html k=tagline_key %}{% endcapture -%}
+  {%- capture page_title %}{{ face.name }}: {{ tagline | strip_html }} | Halflight{% endcapture -%}
+  {%- capture page_desc %}{% include ta.html k=meta_key %}{% endcapture -%}
+{%- else -%}
+  {%- assign title_key = 'title.' | append: page.key -%}
+  {%- assign meta_key = 'meta.' | append: page.key -%}
+  {%- capture page_title %}{% include t.html k=title_key %}{% endcapture -%}
+  {%- capture page_desc %}{% include ta.html k=meta_key %}{% endcapture -%}
+{%- endif -%}
+{%- assign here = site.url | append: base | append: '/' | append: page.path_suffix -%}
+{%- if page.key == 'home' %}{% assign home = '' %}{% else %}{% assign home = base | append: '/' %}{% endif -%}
+{%- if page.face %}{% assign og_image = '/assets/img/og/' | append: face.id | append: '.png' %}{% else %}{% assign og_image = '/assets/img/og/halflight.png' %}{% endif -%}
+<!doctype html>
+<html lang="{{ lang.hreflang }}" dir="{{ lang.dir | default: 'ltr' }}" data-lang="{{ lang.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- comment -%} Not on the 404 page: the host serves the English one for every missing path, so a redirect would loop {%- endcomment %}
+  {% unless page.key == "404" %}{% include lang-detect.html %}{% endunless %}
+  <title>{{ page_title | strip }}</title>
+  <meta name="description" content="{{ page_desc | strip }}">
+  <meta name="robots" content="{% if page.noindex %}noindex{% else %}index, follow, max-image-preview:large{% endif %}">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="{{ here }}">
+  {%- unless page.noindex -%}
+  {%- for l in langs %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}{% if l.slug != '' %}/{{ l.slug }}{% endif %}/{{ page.path_suffix }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ page.path_suffix }}">
+  {%- endunless %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Halflight">
+  <meta property="og:locale" content="{{ lang.locale }}">
+  <meta property="og:title" content="{% if page.key == 'home' %}{% include ta.html k='og.title' %}{% else %}{{ page_title | strip | escape }}{% endif %}">
+  <meta property="og:description" content="{% if page.key == 'home' %}{% include ta.html k='og.description' %}{% else %}{{ page_desc | strip }}{% endif %}">
+  <meta property="og:url" content="{{ here }}">
+  <meta property="og:image" content="{{ site.url }}{{ og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+  {%- if page.face %}
+  <style>:root { --face: {{ face.accent }}; }</style>
+  {%- endif %}
+  <script type="module" src="/assets/js/site.js?v={{ site.time | date: '%s' }}"></script>
+  {% include structured-data.html %}
+</head>
+<body class="page-{{ page.key }}">
+  <a class="skip" href="#main">{% include t.html k="skip" %}</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ base }}/">{% include mark.html %}<span class="brand-name">Halflight</span><span class="brand-sub">{% include t.html k="brand.sub" %}</span></a>
+      <nav class="nav" aria-label="{% include ta.html k='nav.main' %}">
+        <a href="{{ home }}#collection">{% include t.html k="nav.collection" %}</a>
+        <a href="{{ home }}#why">{% include t.html k="nav.why" %}</a>
+        <a href="{{ base }}/help/"{% if page.key == 'help' %} aria-current="page"{% endif %}>{% include t.html k="nav.help" %}</a>
+        {%- if site.store_developer != "" and site.store_developer %}
+        <a class="button small" href="{{ site.store_developer }}" rel="noopener"><span class="label-full">{% include t.html k="nav.store" %}</span><span class="label-short" aria-hidden="true">{% include t.html k="nav.storeShort" %}</span></a>
+        {%- endif %}
+        {% include lang-menu.html menu=true %}
+      </nav>
+      {% include lang-menu.html nav=true %}
+      <button class="menu-toggle" type="button" aria-label="{% include ta.html k='nav.menu' %}" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  {%- comment -%}
+    The header row stays on one line at every width and in every language: while it would overflow, the store
+    button takes its short label, then (phones) leaves the row for the menu, or (tablets) the language menu shrinks
+    to its globe.
+  {%- endcomment %}
+  <script>
+  (function () {
+    var header = document.querySelector('.site-header'), row = header.querySelector('.wrap');
+    var phone = matchMedia('(max-width: 760px)');
+    function fit() {
+      var steps = phone.matches ? ['cta-short', 'cta-none'] : ['cta-short', 'lang-compact'];
+      header.classList.remove('cta-short', 'cta-none', 'lang-compact');
+      for (var i = 0; i < steps.length && row.scrollWidth > row.clientWidth; i++) header.classList.add(steps[i]);
+    }
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+  </script>
+
+{{ content }}
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <a class="brand" href="{{ base }}/">{% include mark.html %}<span class="brand-name">Halflight</span></a>
+        <p>{% include t.html k="footer.tagline" %}</p>
+      </div>
+      <nav aria-label="{% include ta.html k='nav.footer' %}">
+        {%- unless page.key == 'home' %}
+        <a href="{{ base }}/">{% include t.html k="footer.home" %}</a>
+        {%- endunless %}
+        <a href="{{ home }}#collection">{% include t.html k="nav.collection" %}</a>
+        {%- unless page.key == 'help' %}
+        <a href="{{ base }}/help/">{% include t.html k="nav.help" %}</a>
+        {%- endunless %}
+        {%- if site.store_developer != "" and site.store_developer %}
+        <a href="{{ site.store_developer }}" rel="noopener">{% include t.html k="nav.store" %}</a>
+        {%- endif %}
+        {% include lang-menu.html %}
+      </nav>
+      <p class="legal">© {{ site.time | date: '%Y' }} Halflight. {% include t.html k="footer.garmin" %}</p>
+    </div>
+  </footer>
+</body>
+</html>

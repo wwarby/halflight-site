@@ -1,0 +1,14 @@
+{%- comment -%}
+  A face drawn in a watch case: {% include watch.html face=face level="simple" %}. The art is the face's SVG in
+  _includes/art/<id>-<level>.svg. Once real marketing renders exist they can replace it here for every page at once.
+{%- endcomment -%}
+{%- assign art = 'art/' | append: include.face.id | append: '-' | append: include.level | append: '.svg' -%}
+{%- assign level_key = 'home.' | append: include.level -%}
+{%- capture level_name %}{% include t.html k=level_key %}{% endcapture -%}
+{%- capture alt %}{% include t.html k="face.artAlt" %}{% endcapture -%}
+<figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}" role="img" aria-label="{{ alt | replace: ph_name, include.face.name | replace: ph_level, level_name | escape }}">
+  <div class="watch-case"><div class="watch-screen">{% include {{ art }} %}</div></div>
+  {%- if include.caption %}
+  <figcaption>{{ level_name }}</figcaption>
+  {%- endif %}
+</figure>
