@@ -89,3 +89,12 @@
   lite: ''
   style: niche
   accent: '#7FB3C3'
+- id: noor
+  name: Noor
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: niche
+  accent: '#D9B26F'
