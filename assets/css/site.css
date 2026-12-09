@@ -163,11 +163,14 @@ p { margin: 0 0 1em; }
 /* A watch: round case, screen inset, the face's art inside */
 .watch { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .watch-case {
-  width: var(--size, 320px); aspect-ratio: 1; border-radius: 50%; padding: 5.5%;
+  /* The screen is absolutely placed so nothing inside can stretch the case: it stays a circle in every browser */
+  position: relative; flex: none; box-sizing: border-box; width: var(--size, 320px); max-width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 50%;
   background: linear-gradient(145deg, #45454b, #141416 52%, #2e2e33);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -2px 6px rgba(0, 0, 0, .6);
 }
-.watch-screen { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .8); }
+@supports not (aspect-ratio: 1 / 1) { .watch-case { height: 0; padding-bottom: var(--size, 320px); } }
+.watch-screen { position: absolute; inset: 5.5%; border-radius: 50%; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .8); }
 .dial-art { display: block; width: 100%; height: 100%; }
 .watch figcaption { color: var(--muted); }
 .watch--card { --size: 100%; }
