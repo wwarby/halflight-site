@@ -1,0 +1,7 @@
+<svg class="dial-art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 300 300"><defs><linearGradient id="almanac-s-skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBBD0"/><stop offset=".6" stop-color="#DCE7EE"/><stop offset="1" stop-color="#F3E9DC"/></linearGradient><radialGradient id="almanac-s-sunA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6DF"/><stop offset=".4" stop-color="#FFE9BD" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9BD" stop-opacity="0"/></radialGradient></defs>
+<rect width="300" height="300" fill="url(#almanac-s-skyA)"/>
+<circle cx="70" cy="132" r="30" fill="url(#almanac-s-sunA)"/><circle cx="70" cy="132" r="10" fill="#FFF8EA"/>
+<path d="M0 190 C60 160 120 175 170 165 S260 150 300 170 L300 300 L0 300Z" fill="#B3C7D4"/>
+<path d="M0 215 C70 195 140 220 200 200 S270 190 300 205 L300 300 L0 300Z" fill="#8FA8B9"/>
+<g stroke="#5E7586" stroke-width="1.2" fill="none"><path d="M212 199 L212 178 M212 186 L206 180 M212 184 L218 177"/><path d="M236 196 L236 181 M236 187 L231 182 M236 186 L241 181"/><path d="M58 206 L58 188 M58 195 L53 190 M58 193 L63 188"/></g>
+<path d="M0 240 C80 222 160 250 230 232 S290 228 300 236 L300 300 L0 300Z" fill="#EEF3F6"/><text x="150" y="80" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="400" font-size="60" fill="#24384A">10:09</text><text x="150" y="102" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="15" fill="#3d5669">Tuesday, the eighth</text></svg>
