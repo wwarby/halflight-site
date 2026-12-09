@@ -24,8 +24,8 @@
     <h3 class="cv-name"><a href="{{ base }}/{{ f.id }}/">{{ f.name }}</a></h3>
     {%- endif %}
     <p class="cv-tagline">{% include t.html k=k_tag %}</p>
-    <p class="cv-intro">{% include t.html k=k_intro %}</p>
     {%- if include.full %}
+    <p class="cv-intro">{% include t.html k=k_intro %}</p>
     <div class="cv-buy">
       {%- if f.store != '' and f.store %}
       <a class="button primary small" href="{{ f.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, f.name }}</a>
@@ -51,6 +51,7 @@
     </figure>
     {%- endfor %}
   </div>
+  {%- if include.full %}
   <div class="cv-lists">
     {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
     {%- for g in groups %}
@@ -66,5 +67,6 @@
     </div>
     {%- endfor %}
   </div>
+  {%- endif %}
   <div class="cv-for">{% include t.html k="face.madeFor" %}: <span>{% include t.html k=k_for %}</span></div>
 </article>

@@ -11,38 +11,23 @@ layout: base
         <div class="eb">{% include t.html k="home.eyebrow" %}</div>
         <h1 id="hero-title">{% include t.html k="home.title" %}</h1>
         <p class="cv-intro">{% include t.html k="home.lead" %}</p>
-        {%- if live.size > 0 %}
-        <ol class="cv-index" aria-label="{% include ta.html k='home.collectionTitle' %}">
-          {%- for f in live %}
-          {%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
-          {%- assign sk = 'style.' | append: f.style %}{% assign kk = 'face.' | append: f.id | append: '.kind' %}
-          <li><a href="{{ base }}/{{ f.id }}/"><span class="n">{% if num < 10 %}0{% endif %}{{ num }}</span><span class="name">{{ f.name }}</span><span class="kind">{% include t.html k=sk %}{% if t[kk] or en[kk] %} · {% include t.html k=kk %}{% endif %}{% if f.has_lite %} · {% include t.html k="face.freeLite" %}{% endif %}</span></a></li>
-          {%- endfor %}
-        </ol>
-        {%- endif %}
         {%- if site.store_developer != "" and site.store_developer %}
         <p class="cv-actions"><a class="button primary small" href="{{ site.store_developer }}" rel="noopener">{% include t.html k="home.ctaStore" %}</a></p>
         {%- endif %}
       </div>
-      <div class="cv-col" id="why">
-        <div class="eb">{% include t.html k="home.levelsTitle" %}</div>
-        <div class="tg"><span class="dot"></span><span><strong>{% include t.html k="home.simple" %}.</strong> {% include t.html k="home.simpleText" %}</span></div>
-        <div class="tg"><span class="dot"></span><span><strong>{% include t.html k="home.detailed" %}.</strong> {% include t.html k="home.detailedText" %}</span></div>
-        <div class="tg"><span class="dot"></span><span>{% include t.html k="home.levelsLead" %}</span></div>
-      </div>
-      <div class="cv-col">
-        <div class="eb">{% include t.html k="home.settingsTitle" %}</div>
-        <div class="tg"><span class="dot"></span><span>{% include t.html k="home.settingsLead" %}</span></div>
-        <div class="tg"><span class="dot"></span><span>{% include t.html k="home.settingsWatch" %}</span></div>
-        <div class="tg"><span class="dot"></span><span>{% include t.html k="home.settingsPhone" %}</span></div>
-      </div>
-      <div class="cv-col">
-        <div class="eb">{% include t.html k="home.whyTitle" %}</div>
-        {%- for i in (1..4) %}
-        {%- assign tk = 'home.why' | append: i | append: 'Title' %}{% assign bk = 'home.why' | append: i %}
-        <div class="tg"><span class="dot"></span><span><strong>{% include t.html k=tk %}.</strong> {% include t.html k=bk %}</span></div>
+      {%- if live.size > 0 %}
+      <ol class="cv-wall" aria-label="{% include ta.html k='home.collectionTitle' %}">
+        {%- for f in live %}
+        {%- for x in site.data.faces %}{% if x.id == f.id %}{% assign num = forloop.index %}{% endif %}{% endfor -%}
+        {%- assign art = 'art/' | append: f.id | append: '-simple.svg' %}{% assign kk = 'face.' | append: f.id | append: '.kind' %}
+        <li><a href="{{ base }}/{{ f.id }}/">
+          <span class="case"><span class="scr">{% include {{ art }} %}</span></span>
+          <span class="cv-wall-name"><span class="n">{% if num < 10 %}0{% endif %}{{ num }}</span> {{ f.name }}</span>
+          <span class="cv-wall-kind">{% include t.html k=kk %}</span>
+        </a></li>
         {%- endfor %}
-      </div>
+      </ol>
+      {%- endif %}
     </section>
 
     <div class="cv-row" id="collection">
@@ -66,6 +51,24 @@ layout: base
     {%- for f in live %}
     {% include board.html face=f %}
     {%- endfor %}
+
+    <section class="cv-board cv-why" id="why" aria-label="{% include ta.html k='home.whyTitle' %}">
+      <div class="cv-col">
+        <div class="eb">{% include t.html k="home.levelsTitle" %}</div>
+        <div class="tg"><span class="dot"></span><span><strong>{% include t.html k="home.simple" %}.</strong> {% include t.html k="home.simpleText" %}</span></div>
+        <div class="tg"><span class="dot"></span><span><strong>{% include t.html k="home.detailed" %}.</strong> {% include t.html k="home.detailedText" %}</span></div>
+      </div>
+      <div class="cv-col">
+        <div class="eb">{% include t.html k="home.settingsTitle" %}</div>
+        <div class="tg"><span class="dot"></span><span>{% include t.html k="home.settingsLead" %}</span></div>
+      </div>
+      <div class="cv-col">
+        <div class="eb">{% include t.html k="home.whyTitle" %}</div>
+        {%- for i in (1..4) %}{% assign tk = 'home.why' | append: i | append: 'Title' %}
+        <div class="tg"><span class="dot"></span><span>{% include t.html k=tk %}</span></div>
+        {%- endfor %}
+      </div>
+    </section>
 
     <section class="cv-board cv-faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="eb">{% include t.html k="home.faqTitle" %}</h2>
