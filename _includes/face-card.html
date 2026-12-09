@@ -4,12 +4,12 @@
 {%- assign sk = 'style.' | append: f.style -%}
 <li class="card" data-style="{{ f.style }}" style="--face: {{ f.accent }}">
   <a href="{{ base }}/{{ f.id }}/">
-    {% include watch.html face=f level="simple" size="card" %}
+    {% include watch.html face=f size="card" %}
     <span class="card-text">
       <span class="card-eyebrow">{% include t.html k=sk %}</span>
       <span class="card-name">{{ f.name }}</span>
       <span class="card-tagline">{% include t.html k=tk %}</span>
-      <span class="card-meta"><span>{{ price }}</span>{% if f.lite != '' and f.lite %}<span class="badge">Lite</span>{% endif %}</span>
+      <span class="card-meta"><span>{{ price }}</span>{% if f.has_lite or f.lite != '' and f.lite %}<span class="badge">+ Lite</span>{% endif %}</span>
     </span>
   </a>
 </li>

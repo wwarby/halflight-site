@@ -1,0 +1,8 @@
+{%- comment -%} The Minimal / Balanced / Full switch: changes every watch on the page at once (site.js). {%- endcomment -%}
+<div class="level-switch" role="radiogroup" aria-label="{% include ta.html k='level.label' %}">
+  <span class="level-switch-label">{% include t.html k="level.label" %}</span>
+  {%- assign levels = "minimal,balanced,full" | split: "," -%}
+  {%- for level in levels %}{% assign lk = 'level.' | append: level %}
+  <button type="button" role="radio" data-level="{{ level }}" aria-checked="{% if level == 'minimal' %}true{% else %}false{% endif %}">{% include t.html k=lk %}</button>
+  {%- endfor %}
+</div>

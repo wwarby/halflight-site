@@ -45,3 +45,35 @@ if (filters) {
     for (const card of cards) card.hidden = Boolean(style) && card.dataset.style !== style;
   });
 }
+
+// Detail switch: Minimal, Balanced or Full for every watch on the page at once, remembered for the next page
+// (the head script in base.html applies the saved choice before the page draws)
+const levelButtons = [...document.querySelectorAll(".level-switch button[data-level]")];
+const showLevel = (level) => {
+  document.documentElement.dataset.level = level;
+  for (const b of levelButtons) b.setAttribute("aria-checked", String(b.dataset.level === level));
+};
+if (levelButtons.length) {
+  showLevel(document.documentElement.dataset.level || "minimal");
+  for (const button of levelButtons) {
+    button.addEventListener("click", () => {
+      showLevel(button.dataset.level);
+      try {
+        localStorage.setItem("hl-level", button.dataset.level);
+      } catch {
+        // Private mode: the choice lasts for this page only
+      }
+    });
+  }
+  // Arrow keys move along the switch, as in any radio group
+  document.addEventListener("keydown", (event) => {
+    const button = event.target.closest?.(".level-switch button");
+    if (!button || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const group = [...button.parentElement.querySelectorAll("button")];
+    const step = (event.key === "ArrowRight") === (document.dir !== "rtl") ? 1 : -1;
+    const next = group[(group.indexOf(button) + step + group.length) % group.length];
+    next.focus();
+    next.click();
+    event.preventDefault();
+  });
+}

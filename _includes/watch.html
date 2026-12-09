@@ -1,14 +1,32 @@
 {%- comment -%}
-  A face drawn in a watch case: {% include watch.html face=face level="simple" %}. The art is the face's SVG in
-  _includes/art/<id>-<level>.svg. Once real marketing renders exist they can replace it here for every page at once.
+  A face in a watch case: {% include watch.html face=f %} shows all three detail levels stacked, and the page's
+  Minimal / Balanced / Full switch (html[data-level]) shows one of them. {% include watch.html face=f level="full" %}
+  shows one level only.
+  Pictures are the real simulator renders in assets/img/faces/<id>/<level>.png (made with demo data by the face
+  build, see README: Screenshots). Until a face's render exists, its concept drawing in _includes/art/ stands in:
+  <id>-simple.svg for Minimal and Balanced, <id>-detailed.svg for Full.
 {%- endcomment -%}
-{%- assign art = 'art/' | append: include.face.id | append: '-' | append: include.level | append: '.svg' -%}
-{%- assign level_key = 'home.' | append: include.level -%}
-{%- capture level_name %}{% include t.html k=level_key %}{% endcapture -%}
+{%- assign f = include.face -%}
+{%- if include.level %}{% assign levels = include.level | split: "," %}{% else %}{% assign levels = "minimal,balanced,full" | split: "," %}{% endif -%}
 {%- capture alt %}{% include t.html k="face.artAlt" %}{% endcapture -%}
-<figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}" role="img" aria-label="{{ alt | replace: ph_name, include.face.name | replace: ph_level, level_name | escape }}">
-  <div class="watch-case"><div class="watch-screen">{% include {{ art }} %}</div></div>
+{%- assign concept = false -%}
+<figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}{% if levels.size > 1 %} watch--levels{% endif %}">
+  <div class="watch-case"><div class="watch-screen">
+    {%- for level in levels %}
+    {%- assign lk = 'level.' | append: level -%}
+    {%- capture level_name %}{% include t.html k=lk %}{% endcapture -%}
+    {%- assign label = alt | replace: ph_name, f.name | replace: ph_level, level_name | escape -%}
+    {%- assign png = '/assets/img/faces/' | append: f.id | append: '/' | append: level | append: '.png' -%}
+    {%- assign found = site.static_files | where: "path", png | first -%}
+    <div class="lv lv-{{ level }}" role="img" aria-label="{{ label }}">
+      {%- if found %}<img src="{{ png | relative_url }}" alt="" width="454" height="454" loading="lazy" decoding="async">
+      {%- else %}{% assign concept = true %}{% if level == "full" %}{% assign art = 'art/' | append: f.id | append: '-detailed.svg' %}{% else %}{% assign art = 'art/' | append: f.id | append: '-simple.svg' %}{% endif %}{% include {{ art }} %}{% endif -%}
+    </div>
+    {%- endfor %}
+  </div></div>
+  {%- if concept and include.size != "hero" %}<span class="watch-tag">{% include t.html k="face.concept" %}</span>{% endif %}
   {%- if include.caption %}
-  <figcaption{% if include.level == "detailed" %} class="gold"{% endif %}>{{ level_name }}</figcaption>
+  {%- assign lk = 'level.' | append: levels[0] %}
+  <figcaption>{% include t.html k=lk %}</figcaption>
   {%- endif %}
 </figure>
