@@ -107,6 +107,15 @@
   lite: ''
   style: niche
   accent: '#D9B26F'
+- id: pointille
+  name: Pointillé
+  released: false
+  listed: true
+  released_on: null
+  store: ''
+  lite: ''
+  style: medium
+  accent: '#FF8A6A'
 - id: nocturne
   name: Nocturne
   released: false
