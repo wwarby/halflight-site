@@ -1,0 +1,92 @@
+{%- comment -%}
+  A face's options, from _data/options/<id>.yml (copied from the face's own faces/<id>/options.yml by scripts/options.py,
+  which a test in the face build keeps in step with the watch's settings): {% include options.html face=face %}
+{%- endcomment -%}
+{%- assign f = include.face -%}{%- assign o = site.data.options[f.id] -%}
+{%- assign custom = '/assets/img/faces/' | append: f.id | append: '/custom.png' -%}
+{%- assign custom_found = site.static_files | where: "path", custom | first -%}
+<section class="section options" id="options">
+  <div class="wrap">
+    <h2>{% include t.html k="opts.title" %}</h2>
+    <p class="section-lead">{% include t.html k="opts.lead" %}</p>
+    <div class="opts-grid{% if custom_found %} opts-grid--art{% endif %}">
+      {%- if o.levels.size > 0 %}
+      <div class="opts-card opts-levels">
+        <h3>{% include t.html k="opts.levels" %}</h3>
+        <table>
+          <thead><tr><th scope="col"><span class="visually-hidden">{% include t.html k="opts.item" %}</span></th>
+            {%- assign lvls = "minimal,balanced,full" | split: "," -%}
+            {%- for l in lvls %}{% assign lk = 'level.' | append: l %}<th scope="col">{% include t.html k=lk %}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {%- for row in o.levels %}{% if row.planned %}{% continue %}{% endif %}
+            <tr><th scope="row">{% include opt-label.html face=f.id item=row.item fallback=row.label %}</th>
+              {%- for l in lvls %}
+              {%- if row[l] %}<td class="on"><span class="dot" aria-hidden="true"></span><span class="visually-hidden">{% include t.html k="opts.shown" %}</span></td>
+              {%- else %}<td class="off"><span class="ring" aria-hidden="true"></span><span class="visually-hidden">{% include t.html k="opts.optional" %}</span></td>{% endif %}
+              {%- endfor %}</tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <p class="opts-key"><span class="dot" aria-hidden="true"></span> {% include t.html k="opts.shown" %} <span class="ring" aria-hidden="true"></span> {% include t.html k="opts.optional" %}</p>
+      </div>
+      {%- endif %}
+      {%- if custom_found %}
+      <figure class="opts-art">
+        {%- capture alt %}{% include t.html k="opts.customAlt" %}{% endcapture %}
+        <div class="watch"><div class="watch-case"><div class="watch-screen"><img src="{{ custom | relative_url }}" alt="{{ alt | replace: ph_name, f.name | escape }}" width="454" height="454" loading="lazy"></div></div></div>
+        <figcaption>{% include t.html k="opts.custom" %}</figcaption>
+      </figure>
+      {%- endif %}
+      {%- assign built = "" -%}
+      {%- for i in o.indicators %}{% if i.item %}{% unless i.planned %}{% assign built = built | append: i.item | append: "," %}{% endunless %}{% else %}{% assign built = built | append: i | append: "," %}{% endif %}{% endfor -%}
+      {%- assign indicators = built | split: "," -%}
+      {%- if indicators.size > 0 %}
+      <div class="opts-card">
+        <h3>{% include t.html k="opts.status" %}</h3>
+        <p class="opts-note">{% include t.html k="opts.statusNote" %}</p>
+        <ul class="opts-chips">
+          {%- for i in indicators %}
+          <li>{% include opt-icon.html item=i %}{% include opt-label.html face=f.id item=i %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if o.complications.size > 0 %}
+      <div class="opts-card">
+        <h3>{% include t.html k="opts.slots" %}</h3>
+        <ul class="opts-chips opts-chips--plain">
+          {%- for c in o.complications %}{% if c.item %}{% unless c.planned %}<li>{% include opt-label.html face=f.id item=c.item fallback=c.label %}</li>{% endunless %}{% else %}<li>{% include opt-label.html face=f.id item=c %}</li>{% endif %}{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if o.extras.size > 0 %}
+      <div class="opts-card">
+        <h3>{% include t.html k="opts.extras" %}</h3>
+        <ul class="opts-rows">
+          {%- for x in o.extras %}{% if x.planned %}{% continue %}{% endif %}
+          <li><span>{% include opt-label.html face=f.id item=x.item fallback=x.label %}</span>
+            {%- assign d = x.default | append: '' -%}
+            <span class="opts-default{% if d == 'true' %} is-on{% endif %}">{% if d == 'true' %}{% include t.html k="opts.defaultOn" %}{% elsif d == 'per_level' %}{% include t.html k="opts.defaultLevel" %}{% else %}{% include t.html k="opts.defaultOff" %}{% endif %}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if o.choices.size > 0 %}
+      <div class="opts-card opts-choices">
+        <h3>{% include t.html k="opts.choices" %}</h3>
+        <dl>
+          {%- for c in o.choices %}{% if c.planned %}{% continue %}{% endif %}
+          <div><dt>{% include opt-label.html face=f.id item=c.item fallback=c.label %}{% if c.where %} <small>{% assign wk = 'opts.where.' | append: c.where %}{% include t.html k=wk %}</small>{% endif %}</dt>
+            <dd><ul class="opts-values">
+              {%- for v in c.values %}{% assign vs = v | append: '' %}{% assign ds = c.default | append: '' %}
+              <li{% if vs == ds %} class="is-default"{% endif %}>{% include opt-label.html face=f.id item=c.item value=vs %}</li>
+              {%- endfor %}
+            </ul></dd></div>
+          {%- endfor %}
+        </dl>
+        <p class="opts-key"><span class="swatch" aria-hidden="true"></span> {% include t.html k="opts.default" %}</p>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>

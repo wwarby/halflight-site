@@ -1,32 +1,57 @@
 {%- comment -%}
-  A face in a watch case: {% include watch.html face=f %} shows all three detail levels stacked, and the page's
-  Minimal / Balanced / Full switch (html[data-level]) shows one of them. {% include watch.html face=f level="full" %}
-  shows one level only.
-  Pictures are the real simulator renders in assets/img/faces/<id>/<level>.png (made with demo data by the face
-  build, see README: Screenshots). Until a face's render exists, its concept drawing in _includes/art/ stands in:
-  <id>-simple.svg for Minimal and Balanced, <id>-detailed.svg for Full.
+  A face in a watch case.
+    {% include watch.html face=f %}                  its best look (faces.yml best:, else Balanced); site.js cycles
+                                                     through every look on hover, or while in view on touch screens
+    {% include watch.html face=f dots=true %}        adds a dot per look under the watch (inside a card link: just a marker)
+    {% include watch.html face=f dots="buttons" %}   the dots are buttons that pick a look (face pages)
+    {% include watch.html face=f level="full" %}     one look only, no cycling
+  Looks are the real simulator renders in assets/img/faces/<id>/<look>.png (minimal, balanced, full, and custom: Balanced
+  with status icons on), made with demo data by the face build. Until a face has renders, its concept drawing in
+  _includes/art/ stands in (<id>-simple.svg for Minimal, <id>-detailed.svg for Full) and the watch says "Concept art".
 {%- endcomment -%}
 {%- assign f = include.face -%}
-{%- if include.level %}{% assign levels = include.level | split: "," %}{% else %}{% assign levels = "minimal,balanced,full" | split: "," %}{% endif -%}
+{%- if include.level %}{% assign wanted = include.level | split: "," %}{% else %}{% assign wanted = "minimal,balanced,full,custom" | split: "," %}{% endif -%}
+{%- assign dir = '/assets/img/faces/' | append: f.id | append: '/' -%}
+{%- comment -%} Which looks this face has: a render, or concept art for Minimal and Full {%- endcomment -%}
+{%- assign looks = "" -%}{%- assign concept = false -%}
+{%- for l in wanted -%}
+  {%- assign png = dir | append: l | append: '.png' -%}{%- assign found = site.static_files | where: "path", png | first -%}
+  {%- if found -%}{%- assign looks = looks | append: l | append: ':r,' -%}
+  {%- elsif l == "minimal" or l == "full" -%}{%- assign looks = looks | append: l | append: ':c,' -%}{%- assign concept = true -%}
+  {%- elsif include.level -%}{%- assign looks = looks | append: l | append: ':c,' -%}{%- assign concept = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign looks = looks | split: "," -%}
+{%- assign best = f.best | default: "balanced" -%}{%- assign best_key = best | append: ':' -%}
+{%- assign has_best = false -%}{%- for x in looks %}{% if x contains best_key %}{% assign has_best = true %}{% endif %}{% endfor -%}
+{%- unless has_best %}{% assign best = looks[0] | split: ":" | first %}{% endunless -%}
 {%- capture alt %}{% include t.html k="face.artAlt" %}{% endcapture -%}
-{%- assign concept = false -%}
-<figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}{% if levels.size > 1 %} watch--levels{% endif %}">
+<figure class="watch{% if include.size %} watch--{{ include.size }}{% endif %}{% if looks.size > 1 %} watch--cycle{% endif %}">
   <div class="watch-case"><div class="watch-screen">
-    {%- for level in levels %}
-    {%- assign lk = 'level.' | append: level -%}
-    {%- capture level_name %}{% include t.html k=lk %}{% endcapture -%}
-    {%- assign label = alt | replace: ph_name, f.name | replace: ph_level, level_name | escape -%}
-    {%- assign png = '/assets/img/faces/' | append: f.id | append: '/' | append: level | append: '.png' -%}
-    {%- assign found = site.static_files | where: "path", png | first -%}
-    <div class="lv lv-{{ level }}" role="img" aria-label="{{ label }}">
-      {%- if found %}<img src="{{ png | relative_url }}" alt="" width="454" height="454" loading="lazy" decoding="async">
-      {%- else %}{% assign concept = true %}{% if level == "full" %}{% assign art = 'art/' | append: f.id | append: '-detailed.svg' %}{% else %}{% assign art = 'art/' | append: f.id | append: '-simple.svg' %}{% endif %}{% include {{ art }} %}{% endif -%}
+    {%- for x in looks %}
+    {%- assign parts = x | split: ":" -%}{%- assign l = parts[0] -%}
+    {%- if l == "custom" %}{% assign lk = 'opts.custom' %}{% else %}{% assign lk = 'level.' | append: l %}{% endif -%}
+    {%- capture look_name %}{% include t.html k=lk %}{% endcapture -%}
+    {%- assign label = alt | replace: ph_name, f.name | replace: ph_level, look_name | escape -%}
+    <div class="lv lv-{{ l }}{% if l == best %} is-active{% endif %}" role="img" aria-label="{{ label }}" data-look="{{ look_name | strip | escape }}"{% unless l == best %} aria-hidden="true"{% endunless %}>
+      {%- if parts[1] == "r" %}<img src="{{ dir | append: l | append: '.png' | relative_url }}" alt="" width="454" height="454" loading="lazy" decoding="async">
+      {%- else %}{% if l == "full" %}{% assign art = 'art/' | append: f.id | append: '-detailed.svg' %}{% else %}{% assign art = 'art/' | append: f.id | append: '-simple.svg' %}{% endif %}{% include {{ art }} %}{% endif -%}
     </div>
     {%- endfor %}
   </div></div>
+  {%- if include.dots and looks.size > 1 %}
+  {%- if include.dots == "buttons" %}
+  <div class="watch-dots watch-dots--buttons" role="group" aria-label="{% include ta.html k='opts.looks' %}">
+    {%- for x in looks %}{% assign l = x | split: ":" | first %}{% if l == "custom" %}{% assign lk = 'opts.custom' %}{% else %}{% assign lk = 'level.' | append: l %}{% endif %}
+    <button type="button" aria-pressed="{% if l == best %}true{% else %}false{% endif %}"><span class="dot" aria-hidden="true"></span>{% include t.html k=lk %}</button>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <span class="watch-dots" aria-hidden="true">{% for x in looks %}{% assign l = x | split: ":" | first %}<span class="dot{% if l == best %} is-active{% endif %}"></span>{% endfor %}</span>
+  {%- endif %}
+  {%- endif %}
   {%- if concept and include.size != "hero" %}<span class="watch-tag">{% include t.html k="face.concept" %}</span>{% endif %}
   {%- if include.caption %}
-  {%- assign lk = 'level.' | append: levels[0] %}
+  {%- assign lk = 'level.' | append: wanted[0] %}
   <figcaption>{% include t.html k=lk %}</figcaption>
   {%- endif %}
 </figure>

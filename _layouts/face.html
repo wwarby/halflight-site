@@ -29,14 +29,20 @@ layout: base
         </p>
       </div>
       <div class="face-art">
-        {% include watch.html face=face size="big" %}
-        {% include level-switch.html %}
+        {% include watch.html face=face size="big" dots="buttons" %}
       </div>
     </div>
   </section>
 
   <section class="section face-details">
     <div class="wrap">
+      {%- if site.data.options[face.id] %}
+    </div>
+  </section>
+  {% include options.html face=face %}
+  <section class="section face-details face-details--after">
+    <div class="wrap">
+      {%- else %}
       <div class="lists">
         {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
         {%- for g in groups %}
@@ -54,6 +60,7 @@ layout: base
         </div>
         {%- endfor %}
       </div>
+      {%- endif %}
       <p class="made-for"><span>{% include t.html k="face.madeFor" %}</span> {% include t.html k=k_for %}</p>
       <dl class="facts">
         <div><dt>{% include t.html k="face.price" %}</dt><dd>{{ price }}{% if face.lite != '' and face.lite %} · Lite: {% include t.html k="face.free" %}{% endif %}</dd></div>

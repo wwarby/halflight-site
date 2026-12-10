@@ -1,0 +1,12 @@
+{%- comment -%} A small line icon for a status indicator: {% include opt-icon.html item="bluetooth" %} {%- endcomment -%}
+<svg class="opt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+{%- case include.item -%}
+{%- when "bluetooth" %}<path d="M7 7l10 10-5 4V3l5 4L7 17"/>
+{%- when "notifications" %}<path d="M4 6h16v10H9l-5 4z"/>
+{%- when "alarm" %}<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M4 5l3-2M20 5l-3-2"/>
+{%- when "dnd" %}<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>
+{%- when "low_battery" %}<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2"/>
+{%- when "move_bar" %}<circle cx="13" cy="4.5" r="1.6"/><path d="M9 21l2.5-6 2.5 2v4M8 11l3-3 3 2 3 1M11.5 15L10 9"/>
+{%- else %}<circle cx="12" cy="12" r="4"/>
+{%- endcase -%}
+</svg>

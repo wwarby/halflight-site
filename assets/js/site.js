@@ -46,34 +46,50 @@ if (filters) {
   });
 }
 
-// Detail switch: Minimal, Balanced or Full for every watch on the page at once, remembered for the next page
-// (the head script in base.html applies the saved choice before the page draws)
-const levelButtons = [...document.querySelectorAll(".level-switch button[data-level]")];
-const showLevel = (level) => {
-  document.documentElement.dataset.level = level;
-  for (const b of levelButtons) b.setAttribute("aria-checked", String(b.dataset.level === level));
-};
-if (levelButtons.length) {
-  showLevel(document.documentElement.dataset.level || "minimal");
-  for (const button of levelButtons) {
-    button.addEventListener("click", () => {
-      showLevel(button.dataset.level);
-      try {
-        localStorage.setItem("hl-level", button.dataset.level);
-      } catch {
-        // Private mode: the choice lasts for this page only
-      }
+// Looks: a watch with several looks (Minimal, Balanced, Full, Your way) shows its best one, and cycles through the rest
+// while the pointer is over its card, or on touch screens while it sits in the middle of the screen. Face pages also
+// have buttons to pick a look, which stop the cycling.
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = matchMedia("(hover: hover)").matches;
+for (const watch of document.querySelectorAll(".watch--cycle")) {
+  const looks = [...watch.querySelectorAll(".lv")];
+  const dots = [...watch.querySelectorAll(".watch-dots .dot, .watch-dots button")];
+  const buttons = [...watch.querySelectorAll(".watch-dots button")];
+  const best = Math.max(0, looks.findIndex((l) => l.classList.contains("is-active")));
+  let current = best;
+  let timer = null;
+  const show = (i) => {
+    current = (i + looks.length) % looks.length;
+    looks.forEach((l, n) => {
+      l.classList.toggle("is-active", n === current);
+      l.toggleAttribute("aria-hidden", n !== current);
     });
+    dots.forEach((d, n) => d.classList.toggle("is-active", n === current));
+    buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === current)));
+  };
+  const start = () => {
+    if (timer || reduceMotion) return;
+    show(current + 1);
+    timer = setInterval(() => show(current + 1), 1600);
+  };
+  const stop = (reset) => {
+    clearInterval(timer);
+    timer = null;
+    if (reset) show(best);
+  };
+  buttons.forEach((b, n) => b.addEventListener("click", () => { stop(false); show(n); }));
+  if (buttons.length) continue; // face page: the visitor picks
+  const area = watch.closest(".card, .hero-watch") || watch;
+  if (canHover) {
+    area.addEventListener("mouseenter", start);
+    area.addEventListener("mouseleave", () => stop(true));
+    area.addEventListener("focusin", start);
+    area.addEventListener("focusout", () => stop(true));
+  } else if ("IntersectionObserver" in window && !watch.closest(".hero-watch")) {
+    // Touch screens: cycle the watch while most of it is in the middle band of the screen
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop(true)), {
+      rootMargin: "-30% 0px -30% 0px",
+      threshold: 0.5,
+    }).observe(watch);
   }
-  // Arrow keys move along the switch, as in any radio group
-  document.addEventListener("keydown", (event) => {
-    const button = event.target.closest?.(".level-switch button");
-    if (!button || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    const group = [...button.parentElement.querySelectorAll("button")];
-    const step = (event.key === "ArrowRight") === (document.dir !== "rtl") ? 1 : -1;
-    const next = group[(group.indexOf(button) + step + group.length) % group.length];
-    next.focus();
-    next.click();
-    event.preventDefault();
-  });
 }

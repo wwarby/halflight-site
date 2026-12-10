@@ -32,6 +32,7 @@
   store: ''
   lite: ''
   has_lite: true
+  best: full
   style: medium
   accent: '#4FD1C5'
 - id: aurelia
@@ -42,6 +43,7 @@
   store: ''
   lite: ''
   has_lite: true
+  best: full
   style: medium
   accent: '#F4C26B'
 - id: tessera
@@ -51,6 +53,7 @@
   released_on: null
   store: ''
   lite: ''
+  best: full
   style: medium
   accent: '#F2765A'
 - id: monolith
@@ -87,6 +90,7 @@
   released_on: null
   store: ''
   lite: ''
+  best: full
   style: classic
   accent: '#E7DFCC'
 - id: tidewater
@@ -114,6 +118,7 @@
   released_on: null
   store: ''
   lite: ''
+  best: full
   style: medium
   accent: '#FF8A6A'
 - id: nocturne

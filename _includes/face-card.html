@@ -4,7 +4,7 @@
 {%- assign sk = 'style.' | append: f.style -%}
 <li class="card" data-style="{{ f.style }}" style="--face: {{ f.accent }}">
   <a href="{{ base }}/{{ f.id }}/">
-    {% include watch.html face=f size="card" %}
+    {% include watch.html face=f size="card" dots=true %}
     <span class="card-text">
       <span class="card-eyebrow">{% include t.html k=sk %}</span>
       <span class="card-name">{{ f.name }}</span>

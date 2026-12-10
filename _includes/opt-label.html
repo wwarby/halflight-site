@@ -1,0 +1,12 @@
+{%- comment -%}
+  The name of one option, in the page's language: {% include opt-label.html face=face.id item="steps_goal" value="24" fallback=o.label %}
+  Looks for the face's own wording (face.<id>.opt.<item>[.<value>]) first, then the shared wording (opt.<item>[.<value>]),
+  then the English label from the face's options file, then the id itself made readable.
+{%- endcomment -%}
+{%- assign ok_ = 'opt.' | append: include.item -%}{%- assign fk_ = 'face.' | append: include.face | append: '.' | append: ok_ -%}
+{%- if include.value -%}{%- assign ok_ = ok_ | append: '.' | append: include.value -%}{%- assign fk_ = fk_ | append: '.' | append: include.value -%}{%- endif -%}
+{%- if t[fk_] or en[fk_] -%}{{ t[fk_] | default: en[fk_] }}
+{%- elsif t[ok_] or en[ok_] -%}{{ t[ok_] | default: en[ok_] }}
+{%- elsif include.fallback and include.fallback != '' -%}{{ include.fallback }}
+{%- elsif include.value -%}{{ include.value | replace: '_', ' ' | capitalize }}
+{%- else -%}{{ include.item | replace: '_', ' ' | capitalize }}{%- endif -%}
