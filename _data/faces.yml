@@ -1,4 +1,4 @@
-# The collection. One entry per face, in release order. Only faces with released: true or listed: true appear on the site: their
+# The collection. One entry per face, in release order (/mnt/project-files/release-ranking.md, 10 Dec 2026). Only faces with released: true or listed: true appear on the site: their
 # pages are built, they show on the home page, in the sitemap and in search results. An unreleased face's pages are
 # written with published: false, so a normal build leaves them out entirely (see README: Releasing a face).
 #
@@ -14,4 +14,7 @@
 # style       minimal | medium | classic | niche: groups the home page's filter and the face's eyebrow line
 # accent      The colour the face page is tinted with, taken from the face's own palette
 # released_on Date the face went live (newest first on the home page)
+# concept     true while the face isn't built: the private preview shows it with its concept art from _includes/art/
+# art         full when the concept has one drawing (Full) and no Minimal
+# price       the face's own price when it isn't the site's (_config.yml price): $2.99 for faces built around one group
 []

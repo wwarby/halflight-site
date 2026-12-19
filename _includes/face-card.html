@@ -9,7 +9,7 @@
       <span class="card-eyebrow">{% include t.html k=sk %}</span>
       <span class="card-name">{{ f.name }}</span>
       <span class="card-tagline">{% include t.html k=tk %}</span>
-      <span class="card-meta"><span>{{ price }}</span>{% if f.has_lite or f.lite != '' and f.lite %}<span class="badge">+ Lite</span>{% endif %}</span>
+      <span class="card-meta"><span>{{ f.price | default: site.price }}</span>{% if f.has_lite or f.lite != '' and f.lite %}<span class="badge">+ Lite</span>{% endif %}</span>
     </span>
   </a>
 </li>

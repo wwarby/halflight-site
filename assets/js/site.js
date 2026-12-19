@@ -93,3 +93,18 @@ for (const watch of document.querySelectorAll(".watch--cycle")) {
     }).observe(watch);
   }
 }
+
+// Privacy page: say whether this browser is counted, after the analytics script handles the opt-out/in buttons
+const optStatus = document.querySelector("[data-opt-status]");
+if (optStatus) {
+  const showOpt = () => {
+    let out = false;
+    try { out = localStorage.getItem("usage-analytics-opt-out") === "1"; } catch {}
+    optStatus.textContent = out ? optStatus.dataset.out : optStatus.dataset.in;
+    optStatus.hidden = false;
+  };
+  showOpt();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-analytics-opt-out], [data-analytics-opt-in]")) setTimeout(showOpt);
+  });
+}
