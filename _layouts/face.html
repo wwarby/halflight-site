@@ -4,6 +4,7 @@ layout: base
 {%- include i18n.html -%}
 {%- assign face = site.data.faces | where: "id", page.face | first -%}
 {%- assign p = 'face.' | append: face.id | append: '.' -%}
+{%- if face.price %}{% assign price = face.price %}{% endif -%}
 {%- assign sk = 'style.' | append: face.style -%}
 {%- capture style_name %}{% include t.html k=sk %}{% endcapture -%}
 {%- capture eyebrow %}{% include t.html k="face.eyebrow" %}{% endcapture -%}
@@ -19,12 +20,12 @@ layout: base
         <p class="lead">{% include t.html k=k_intro %}</p>
         <p class="actions">
           {%- if face.store != '' and face.store %}
-          <a class="button primary" href="{{ face.store }}" rel="noopener">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
+          <a class="button primary" href="{{ face.store }}" rel="noopener" data-placement="face">{% capture b %}{% include t.html k="face.buy" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
           {%- else %}
           <span class="soon">{% include t.html k="face.soon" %}</span>
           {%- endif %}
           {%- if face.lite != '' and face.lite %}
-          <a class="button" href="{{ face.lite }}" rel="noopener">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
+          <a class="button" href="{{ face.lite }}" rel="noopener" data-placement="face-lite">{% capture b %}{% include t.html k="face.lite" %}{% endcapture %}{{ b | replace: ph_name, face.name }}</a>
           {%- endif %}
         </p>
       </div>
@@ -44,9 +45,12 @@ layout: base
     <div class="wrap">
       {%- else %}
       <div class="lists">
-        {%- assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," -%}
+        {%- if face.concept %}{% assign groups = "s:face.glance,d:face.toggles,o:face.settings" | split: "," -%}
+        {%- else %}{% assign groups = "s:face.simpleShows,d:face.detailedAdds,o:face.settings" | split: "," %}{% endif -%}
         {%- for g in groups %}
         {%- assign parts = g | split: ":" -%}{%- assign heading = parts[1] -%}
+        {%- assign k1 = p | append: parts[0] | append: '1' -%}
+        {%- unless t[k1] or en[k1] %}{% continue %}{% endunless %}
         <div class="list">
           <h2>{% include t.html k=heading %}</h2>
           <ul>

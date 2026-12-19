@@ -17,7 +17,7 @@ price_currency: USD
 store_developer: ""
 
 # Support address for the help page. Empty points people to the store's "Contact Developer" instead.
-contact_email: ""
+contact_email: "halflight@wwarby.com"
 
 exclude:
   - README.md

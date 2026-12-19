@@ -2,6 +2,6 @@
 layout: null
 ---
 User-agent: *
-Allow: /
+{% if site.preview_unreleased %}Disallow: /{% else %}Allow: /{% endif %}
 
 Sitemap: {{ site.url }}/sitemap.xml

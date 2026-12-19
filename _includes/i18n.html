@@ -15,9 +15,9 @@
 {%- if lang.slug and lang.slug != '' -%}{%- assign base = '/' | append: lang.slug -%}{%- else -%}{%- assign base = '' -%}{%- endif -%}
 {%- assign langs = site.data.languages | where: "enabled", true -%}
 {%- if site.preview_unreleased -%}
-  {%- comment -%} Private preview: released faces, then every built face (listed: true) {%- endcomment -%}
-  {%- assign released = site.data.faces | where: "released", true -%}{%- assign listed = site.data.faces | where: "listed", true | where: "released", false -%}
-  {%- assign live = released | concat: listed -%}
+  {%- comment -%} Private preview: every face in release order, built or not (William, 10 Dec 2026: "show all fifty, with
+  the concept art until built") {%- endcomment -%}
+  {%- assign live = site.data.faces -%}
 {%- else -%}
   {%- comment -%} The public site: released faces only (William, 10 Dec 2026) {%- endcomment -%}
   {%- assign live = site.data.faces | where: "released", true -%}

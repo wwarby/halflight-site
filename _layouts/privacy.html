@@ -1,0 +1,42 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+<main id="main" class="help-page">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <h1>{% include t.html k="privacy.title" %}</h1>
+      <p class="lead">{% include t.html k="privacy.lead" %}</p>
+    </header>
+
+    <section id="faces">
+      <h2>{% include t.html k="privacy.facesTitle" %}</h2>
+      <p>{% include t.html k="privacy.faces" %}</p>
+    </section>
+
+    <section id="site">
+      <h2>{% include t.html k="privacy.siteTitle" %}</h2>
+      <p>{% include t.html k="privacy.site" %}</p>
+      <p>{% include t.html k="privacy.siteNot" %}</p>
+    </section>
+
+    <section id="opt-out">
+      <h2>{% include t.html k="privacy.optOutTitle" %}</h2>
+      <p>{% include t.html k="privacy.optOut" %}</p>
+      <p class="actions">
+        <button type="button" class="button" data-analytics-opt-out>{% include t.html k="privacy.optOutButton" %}</button>
+        <button type="button" class="button" data-analytics-opt-in>{% include t.html k="privacy.optInButton" %}</button>
+      </p>
+      <p class="opt-status" data-opt-status hidden data-out="{% include ta.html k='privacy.statusOut' %}" data-in="{% include ta.html k='privacy.statusIn' %}"></p>
+    </section>
+
+    <section id="contact">
+      <h2>{% include t.html k="help.contactTitle" %}</h2>
+      {%- if site.contact_email != "" and site.contact_email %}
+      <p>{% capture c %}{% include t.html k="privacy.contact" %}{% endcapture %}{{ c | replace: ph_email, site.contact_email }}</p>
+      {%- else %}
+      <p>{% include t.html k="help.contactStore" %}</p>
+      {%- endif %}
+    </section>
+  </div>
+</main>

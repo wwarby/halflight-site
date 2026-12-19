@@ -13,13 +13,14 @@ layout: base
         <p class="actions">
           <a class="button primary" href="#collection">{% include t.html k="home.cta" %}</a>
           {%- if site.store_developer != "" and site.store_developer %}
-          <a class="button" href="{{ site.store_developer }}" rel="noopener">{% include t.html k="home.ctaStore" %}</a>
+          <a class="button" href="{{ site.store_developer }}" rel="noopener" data-placement="hero">{% include t.html k="home.ctaStore" %}</a>
           {%- endif %}
         </p>
       </div>
       <div class="hero-art{% if live.size == 0 %} hero-art--mark{% endif %}">
         {%- if live.size > 0 %}
-        {%- for f in live limit: 3 %}
+        {%- assign hero_faces = live | where_exp: "f", "f.hero != false" | where_exp: "f", "f.concept != true" -%}
+        {%- for f in hero_faces limit: 3 %}
         <a class="hero-watch hero-watch--{{ forloop.index }}" href="{{ base }}/{{ f.id }}/" tabindex="-1" aria-hidden="true">{% include watch.html face=f %}</a>
         {%- endfor %}
         {%- else %}
@@ -75,7 +76,7 @@ layout: base
       <h2>{% include t.html k="home.levelsTitle" %}</h2>
       <p class="section-lead">{% include t.html k="home.levelsLead" %}</p>
       <div class="levels-grid">
-        {%- assign showcase = live | first -%}
+        {%- assign showcase = live | where_exp: "f", "f.concept != true" | first -%}
         {%- assign levels = "minimal,balanced,full" | split: "," -%}
         {%- for level in levels %}
         {%- assign lk = 'level.' | append: level %}{% assign ltk = 'home.' | append: level | append: 'Text' %}

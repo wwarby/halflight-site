@@ -110,6 +110,7 @@ p { margin: 0 0 1em; }
 .button.primary { background: linear-gradient(135deg, #f0d79c, #d6b36a 55%, #c08e5c); border-color: transparent; color: #17130b; }
 .button.primary:hover { filter: brightness(1.06); color: #17130b; }
 .button.small { min-height: 36px; padding: 6px 16px; font-size: 14px; }
+button.button { background: transparent; cursor: pointer; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* Header */

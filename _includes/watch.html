@@ -7,7 +7,8 @@
     {% include watch.html face=f level="full" %}     one look only, no cycling
   Looks are the real simulator renders in assets/img/faces/<id>/<look>.png (minimal, balanced, full, and custom: Balanced
   with status icons on), made with demo data by the face build. Until a face has renders, its concept drawing in
-  _includes/art/ stands in (<id>-simple.svg for Minimal, <id>-detailed.svg for Full) and the watch says "Concept art".
+  _includes/art/ stands in (<id>-simple.svg for Minimal, <id>-detailed.svg for Full; only Full when faces.yml says art: full)
+  and the watch says "Concept art".
 {%- endcomment -%}
 {%- assign f = include.face -%}
 {%- if include.level %}{% assign wanted = include.level | split: "," %}{% else %}{% assign wanted = "minimal,balanced,full,custom" | split: "," %}{% endif -%}
@@ -17,7 +18,7 @@
 {%- for l in wanted -%}
   {%- assign png = dir | append: l | append: '.png' -%}{%- assign found = site.static_files | where: "path", png | first -%}
   {%- if found -%}{%- assign looks = looks | append: l | append: ':r,' -%}
-  {%- elsif l == "minimal" or l == "full" -%}{%- assign looks = looks | append: l | append: ':c,' -%}{%- assign concept = true -%}
+  {%- elsif l == "full" or l == "minimal" and f.art != "full" -%}{%- assign looks = looks | append: l | append: ':c,' -%}{%- assign concept = true -%}
   {%- elsif include.level -%}{%- assign looks = looks | append: l | append: ':c,' -%}{%- assign concept = true -%}{%- endif -%}
 {%- endfor -%}
 {%- assign looks = looks | split: "," -%}

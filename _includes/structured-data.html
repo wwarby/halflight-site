@@ -16,7 +16,7 @@
   "image": "{{ site.url }}{{ og_image }}",
   "inLanguage": {{ in_languages | jsonify }},
   "brand": { "@type": "Brand", "name": "Halflight" },
-  "offers": { "@type": "Offer", "price": "{{ site.price_value }}", "priceCurrency": "{{ site.price_currency }}"{% if face.store != '' %}, "url": {{ face.store | jsonify }}{% endif %} }
+  "offers": { "@type": "Offer", "price": "{% if face.price %}{{ face.price | remove: '$' }}{% else %}{{ site.price_value }}{% endif %}", "priceCurrency": "{{ site.price_currency }}"{% if face.store != '' %}, "url": {{ face.store | jsonify }}{% endif %} }
 }
 </script>
 {%- elsif page.key == 'home' %}
